@@ -1,0 +1,17 @@
+{
+  "extension_bypasses": [
+    "shell.php.jpg",
+    "avatar.png.php",
+    "file.asp;.jpg"
+  ],
+  "content_type_bypasses": [
+    "Spoof Content-Type: image/png",
+    "Multipart boundary corruption",
+    "SVG uploaded as image"
+  ],
+  "polyglots": [
+    "GIF89a + PHP polyglot",
+    "JPEG + HTML polyglot",
+    "ZIP renamed as office document"
+  ]
+}

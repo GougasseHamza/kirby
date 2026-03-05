@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webhunter"
+version = "0.1.0"
+description = "WebHunter AI - autonomous web security agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["webhunter*"]
+
+[tool.pytest.ini_options]
+testpaths = ["webhunter/tests"]
+pythonpath = ["."]

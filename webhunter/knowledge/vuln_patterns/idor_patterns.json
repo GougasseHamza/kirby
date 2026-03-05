@@ -1,0 +1,16 @@
+{
+  "parameter_mutation": [
+    "Swap victim object ID into attacker request",
+    "Move object ID between path, query, and body",
+    "Wrap scalar IDs in arrays or duplicate parameters"
+  ],
+  "api_shape_bypass": [
+    "Switch HTTP method while keeping the same object reference",
+    "Try alternate API versions or internal route prefixes",
+    "Replay batch or export endpoints with victim-owned IDs"
+  ],
+  "graphql": [
+    "Replace node or global IDs in GraphQL queries",
+    "Replay mutations against another tenant or team identifier"
+  ]
+}

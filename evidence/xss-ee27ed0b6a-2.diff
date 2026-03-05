@@ -1,0 +1,19 @@
+[baseline]
+GET http://testphp.vulnweb.com/api/search?q=wh-xss-baseline
+status=404 elapsed_ms=523
+
+[candidate]
+GET http://testphp.vulnweb.com/api/search?q=%3Csvg+onload%3Dalert%281%29%3E
+status=404 elapsed_ms=712
+
+[diff]
+status_changed=False
+body_changed=False
+body_length_delta=0
+elapsed_ms_delta=189
+similarity=1.0000
+added_headers=
+removed_headers=
+changed_headers=Date
+new_reflections=
+Headers changed: Date

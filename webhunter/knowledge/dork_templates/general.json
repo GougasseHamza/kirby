@@ -1,0 +1,6 @@
+{
+  "queries": [
+    "site:{target} filetype:env",
+    "site:{target} intitle:\"index of\" \"backup\""
+  ]
+}

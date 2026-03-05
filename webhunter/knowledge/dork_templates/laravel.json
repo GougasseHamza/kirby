@@ -1,0 +1,6 @@
+{
+  "queries": [
+    "site:{target} inurl:telescope",
+    "site:{target} \"APP_KEY\" filetype:env"
+  ]
+}

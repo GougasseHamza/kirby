@@ -1,0 +1,6 @@
+{
+  "queries": [
+    "site:{target} \"NODE_ENV\" filetype:env",
+    "site:{target} inurl:/api-docs"
+  ]
+}

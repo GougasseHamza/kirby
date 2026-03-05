@@ -1,0 +1,5 @@
+/api/users
+/api/profile
+/api/search
+/api/orders
+/api/auth/login

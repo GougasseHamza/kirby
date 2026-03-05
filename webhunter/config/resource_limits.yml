@@ -1,0 +1,19 @@
+global:
+  max_llm_calls: 500
+  max_http_requests: 10000
+  max_wall_time_minutes: 120
+  max_cost_usd: 50.0
+
+per_solver:
+  max_llm_calls: 50
+  max_http_requests: 500
+  max_wall_time_minutes: 15
+  early_stop_after_no_progress: 10
+
+per_phase:
+  passive_recon:
+    max_time_minutes: 20
+  active_recon:
+    max_time_minutes: 30
+  exploitation:
+    max_time_minutes: 70

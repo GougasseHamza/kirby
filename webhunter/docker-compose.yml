@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  webhunter:
+    image: python:3.11-slim
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    command: ["python", "-m", "webhunter.coordinator.main", "--target", "webhunter/config/target.yml", "--limits", "webhunter/config/resource_limits.yml"]

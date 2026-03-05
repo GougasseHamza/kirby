@@ -1,0 +1,21 @@
+[baseline]
+POST https://example.test/profile/preview
+status=200 elapsed_ms=10
+
+[candidate]
+POST https://example.test/profile/preview
+status=500 elapsed_ms=42
+
+[diff]
+status_changed=True
+body_changed=True
+body_length_delta=27
+elapsed_ms_delta=32
+similarity=0.1967
+added_headers=X-Probe
+removed_headers=
+changed_headers=
+new_reflections=<svg onload=alert(1)>
+Status changed: 200 -> 500
+Body similarity dropped to 0.20
+New reflections observed: <svg onload=alert(1)>

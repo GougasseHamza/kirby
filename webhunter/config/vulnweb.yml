@@ -1,0 +1,34 @@
+target:
+  name: "TestPHP VulnWeb"
+  scope:
+    domains:
+      - "testphp.vulnweb.com"
+    exclude: []
+
+  credentials: {}
+
+  program:
+    platform: "custom"
+    program_handle: "testphp-vulnweb"
+    bounty_table: {}
+
+  preferences:
+    base_url: "http://testphp.vulnweb.com"
+    priority_vulns:
+      - idor
+      - sqli
+      - xss
+      - ssrf
+    skip_vulns:
+      - dos
+      - rate_limiting
+    max_requests_per_second: 5
+    respect_robots_txt: false
+    stealth_mode: false
+    wordlist_root: "/usr/share/wordlists"
+    active_http_probing: true
+    request_scheme: "http"
+    browser_capture: false
+    proxy_listener: false
+    proxy_host: "127.0.0.1"
+    proxy_port: 0

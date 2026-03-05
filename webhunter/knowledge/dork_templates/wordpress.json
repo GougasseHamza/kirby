@@ -1,0 +1,6 @@
+{
+  "queries": [
+    "site:{target} inurl:wp-content/debug.log",
+    "site:{target} inurl:wp-json/wp/v2/users"
+  ]
+}

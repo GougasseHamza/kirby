@@ -1,0 +1,7 @@
+/admin
+/login
+/api
+/swagger.json
+/.env
+/.git/config
+/server-status

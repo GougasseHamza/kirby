@@ -1,0 +1,18 @@
+[baseline]
+GET https://example.test/search
+status=200 elapsed_ms=42
+
+[candidate]
+GET https://example.test/search
+status=200 elapsed_ms=42
+
+[diff]
+status_changed=False
+body_changed=False
+body_length_delta=0
+elapsed_ms_delta=0
+similarity=1.0000
+added_headers=
+removed_headers=
+changed_headers=
+new_reflections=

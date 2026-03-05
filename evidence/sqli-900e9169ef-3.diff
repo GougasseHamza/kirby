@@ -1,0 +1,19 @@
+[baseline]
+GET http://testphp.vulnweb.com/api/users/{id}?id=wh-sqli-baseline
+status=404 elapsed_ms=500
+
+[candidate]
+GET http://testphp.vulnweb.com/api/users/{id}?id=1+AND+SLEEP%285%29
+status=404 elapsed_ms=1494
+
+[diff]
+status_changed=False
+body_changed=False
+body_length_delta=0
+elapsed_ms_delta=994
+similarity=1.0000
+added_headers=
+removed_headers=
+changed_headers=Date
+new_reflections=
+Headers changed: Date

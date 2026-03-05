@@ -1,0 +1,21 @@
+[baseline]
+GET https://example.test/search
+status=200 elapsed_ms=10
+
+[candidate]
+GET https://example.test/search
+status=500 elapsed_ms=42
+
+[diff]
+status_changed=True
+body_changed=True
+body_length_delta=25
+elapsed_ms_delta=32
+similarity=0.2373
+added_headers=X-Probe
+removed_headers=
+changed_headers=
+new_reflections=<details open ontoggle=alert(1)>
+Status changed: 200 -> 500
+Body similarity dropped to 0.24
+New reflections observed: <details open ontoggle=alert(1)>

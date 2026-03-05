@@ -1,0 +1,49 @@
+target:
+  name: "Example Corp"
+  scope:
+    domains:
+      - "*.example.com"
+      - "api.example.com"
+    exclude:
+      - "blog.example.com"
+      - "*.staging.example.com"
+
+  credentials:
+    user_a:
+      username: "testuser1@example.com"
+      password: "TestPass123!"
+      session_cookie: null
+    user_b:
+      username: "testuser2@example.com"
+      password: "TestPass456!"
+      session_cookie: null
+
+  program:
+    platform: "hackerone"
+    program_handle: "example"
+    bounty_table:
+      critical: "$5000-$15000"
+      high: "$2500-$5000"
+      medium: "$500-$2500"
+      low: "$100-$500"
+
+  preferences:
+    base_url: ""
+    priority_vulns:
+      - idor
+      - sqli
+      - xss
+      - ssrf
+    skip_vulns:
+      - dos
+      - rate_limiting
+    max_requests_per_second: 10
+    respect_robots_txt: false
+    stealth_mode: false
+    wordlist_root: "/usr/share/wordlists"
+    active_http_probing: false
+    request_scheme: "https"
+    browser_capture: false
+    proxy_listener: false
+    proxy_host: "127.0.0.1"
+    proxy_port: 0

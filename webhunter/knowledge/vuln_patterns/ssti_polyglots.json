@@ -1,0 +1,5 @@
+{
+  "detection": ["{{7*7}}", "${7*7}", "<%= 7*7 %>", "#{7*7}", "${{7*7}}"],
+  "engine_fingerprints": ["{{7*'7'}}", "{{7|tojson}}", "${{<%[%'"}}", "<#assign x=7*7>${x}"],
+  "safe_escalation": ["{{config.items()}}", "{{ self }}", "${T(java.lang.System).getProperty('os.name')}"]
+}

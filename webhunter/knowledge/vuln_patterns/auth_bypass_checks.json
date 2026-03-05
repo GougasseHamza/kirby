@@ -1,0 +1,17 @@
+{
+  "session": [
+    "Reuse stale session after logout or password reset",
+    "Force session fixation across login flow",
+    "Skip MFA by replaying pre-verification session state"
+  ],
+  "jwt": [
+    "Accept missing signature or altered alg header",
+    "Trust attacker-controlled kid or jku values",
+    "Confuse RS256 and HS256 verification paths"
+  ],
+  "proxy_headers": [
+    "Bypass auth with X-Original-URL or X-Rewrite-URL",
+    "Spoof internal source with X-Forwarded-Host / X-Forwarded-For",
+    "Use HEAD, OPTIONS, or method override headers against protected routes"
+  ]
+}

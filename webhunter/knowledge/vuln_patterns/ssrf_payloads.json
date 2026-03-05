@@ -1,0 +1,22 @@
+{
+  "reachability": [
+    "http://collaborator.example",
+    "https://collaborator.example/callback",
+    "http://127.0.0.1/"
+  ],
+  "internal_targets": [
+    "http://127.0.0.1/",
+    "http://169.254.169.254/latest/meta-data/",
+    "http://[::1]/"
+  ],
+  "parser_bypasses": [
+    "http://127.1/",
+    "http://2130706433/",
+    "http://user@127.0.0.1/"
+  ],
+  "protocol_bypasses": [
+    "gopher://127.0.0.1:11211/_stats",
+    "file:///etc/passwd",
+    "dict://127.0.0.1:11211/info"
+  ]
+}

