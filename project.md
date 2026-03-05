@@ -1,4 +1,4 @@
-# WebHunter AI — Autonomous Web Security Agent
+# Kirby AI — Autonomous Web Security Agent
 
 ## Project Architecture, Design & Implementation Guide
 
@@ -6,7 +6,7 @@
 
 ## 1. Vision & Philosophy
 
-WebHunter is an autonomous AI agent designed for web application vulnerability discovery across bug bounty programs and CTF competitions. It combines LLM reasoning with specialized security tooling through MCP (Model Context Protocol) to replicate — and scale — the workflow of an expert penetration tester.
+Kirby is an autonomous AI agent designed for web application vulnerability discovery across bug bounty programs and CTF competitions. It combines LLM reasoning with specialized security tooling through MCP (Model Context Protocol) to replicate — and scale — the workflow of an expert penetration tester.
 
 ### Core Principles
 
@@ -956,7 +956,7 @@ Every finding MUST pass through validation before reporting.
 ## 10. Project Structure
 
 ```
-webhunter/
+kirby/
 ├── README.md
 ├── docker-compose.yml              # Orchestrates all services
 ├── .env.example                    # Configuration template

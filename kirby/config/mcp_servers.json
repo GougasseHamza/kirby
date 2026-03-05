@@ -1,0 +1,9 @@
+{
+  "servers": [
+    {
+      "name": "fuzzforge",
+      "command": ["python3", "-m", "kirby.mcp.fuzzforge_server"],
+      "cwd": "."
+    }
+  ]
+}

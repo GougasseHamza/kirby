@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  kirby:
+    image: python:3.11-slim
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    command: ["python", "-m", "kirby.coordinator.main", "--target", "kirby/config/target.yml", "--limits", "kirby/config/resource_limits.yml"]

@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "webhunter"
+name = "kirby"
 version = "0.1.0"
-description = "WebHunter AI - autonomous web security agent"
+description = "Kirby AI - autonomous web security agent"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -16,8 +16,8 @@ dependencies = [
 include-package-data = true
 
 [tool.setuptools.packages.find]
-include = ["webhunter*"]
+include = ["kirby*"]
 
 [tool.pytest.ini_options]
-testpaths = ["webhunter/tests"]
+testpaths = ["kirby/tests"]
 pythonpath = ["."]

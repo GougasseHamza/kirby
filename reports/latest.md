@@ -1,4 +1,4 @@
-# WebHunter Report: TestPHP VulnWeb
+# Kirby Report: TestPHP VulnWeb
 
 ## Executive Summary
 - Findings: 6
@@ -177,19 +177,19 @@ Prompt Context:
   "system_prompt_loaded": true,
   "environment": {
     "cwd": "/home/kyyblin/fuzly",
-    "project_root": "/home/kyyblin/fuzly/webhunter",
+    "project_root": "/home/kyyblin/fuzly/kirby",
     "wordlist_root": "/usr/share/wordlists",
     "wordlists": {
       "common_paths": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/common_paths.txt",
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/common_paths.txt",
         "/usr/share/wordlists/common/common.txt",
         "/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"
       ],
       "api_endpoints": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/api_endpoints.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/api_endpoints.txt"
       ],
       "parameter_names": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/parameter_names.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/parameter_names.txt"
       ],
       "xss": [
         "/usr/share/wordlists/SecLists/Fuzzing/XSS/robot-friendly/XSS-Cheat-Sheet-PortSwigger.txt",
@@ -320,7 +320,7 @@ Prompt Context:
       "command": [
         "python3",
         "-m",
-        "webhunter.mcp.fuzzforge_server"
+        "kirby.mcp.fuzzforge_server"
       ],
       "cwd": "."
     }
@@ -440,19 +440,19 @@ Prompt Context:
   "system_prompt_loaded": true,
   "environment": {
     "cwd": "/home/kyyblin/fuzly",
-    "project_root": "/home/kyyblin/fuzly/webhunter",
+    "project_root": "/home/kyyblin/fuzly/kirby",
     "wordlist_root": "/usr/share/wordlists",
     "wordlists": {
       "common_paths": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/common_paths.txt",
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/common_paths.txt",
         "/usr/share/wordlists/common/common.txt",
         "/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"
       ],
       "api_endpoints": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/api_endpoints.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/api_endpoints.txt"
       ],
       "parameter_names": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/parameter_names.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/parameter_names.txt"
       ],
       "xss": [
         "/usr/share/wordlists/SecLists/Fuzzing/XSS/robot-friendly/XSS-Cheat-Sheet-PortSwigger.txt",
@@ -583,7 +583,7 @@ Prompt Context:
       "command": [
         "python3",
         "-m",
-        "webhunter.mcp.fuzzforge_server"
+        "kirby.mcp.fuzzforge_server"
       ],
       "cwd": "."
     }
@@ -704,19 +704,19 @@ Prompt Context:
   "system_prompt_loaded": true,
   "environment": {
     "cwd": "/home/kyyblin/fuzly",
-    "project_root": "/home/kyyblin/fuzly/webhunter",
+    "project_root": "/home/kyyblin/fuzly/kirby",
     "wordlist_root": "/usr/share/wordlists",
     "wordlists": {
       "common_paths": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/common_paths.txt",
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/common_paths.txt",
         "/usr/share/wordlists/common/common.txt",
         "/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"
       ],
       "api_endpoints": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/api_endpoints.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/api_endpoints.txt"
       ],
       "parameter_names": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/parameter_names.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/parameter_names.txt"
       ],
       "xss": [
         "/usr/share/wordlists/SecLists/Fuzzing/XSS/robot-friendly/XSS-Cheat-Sheet-PortSwigger.txt",
@@ -847,7 +847,7 @@ Prompt Context:
       "command": [
         "python3",
         "-m",
-        "webhunter.mcp.fuzzforge_server"
+        "kirby.mcp.fuzzforge_server"
       ],
       "cwd": "."
     }
@@ -970,19 +970,19 @@ Prompt Context:
   "system_prompt_loaded": true,
   "environment": {
     "cwd": "/home/kyyblin/fuzly",
-    "project_root": "/home/kyyblin/fuzly/webhunter",
+    "project_root": "/home/kyyblin/fuzly/kirby",
     "wordlist_root": "/usr/share/wordlists",
     "wordlists": {
       "common_paths": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/common_paths.txt",
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/common_paths.txt",
         "/usr/share/wordlists/common/common.txt",
         "/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"
       ],
       "api_endpoints": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/api_endpoints.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/api_endpoints.txt"
       ],
       "parameter_names": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/parameter_names.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/parameter_names.txt"
       ],
       "xss": [
         "/usr/share/wordlists/SecLists/Fuzzing/XSS/robot-friendly/XSS-Cheat-Sheet-PortSwigger.txt",
@@ -1113,7 +1113,7 @@ Prompt Context:
       "command": [
         "python3",
         "-m",
-        "webhunter.mcp.fuzzforge_server"
+        "kirby.mcp.fuzzforge_server"
       ],
       "cwd": "."
     }
@@ -1252,19 +1252,19 @@ Prompt Context:
   "system_prompt_loaded": true,
   "environment": {
     "cwd": "/home/kyyblin/fuzly",
-    "project_root": "/home/kyyblin/fuzly/webhunter",
+    "project_root": "/home/kyyblin/fuzly/kirby",
     "wordlist_root": "/usr/share/wordlists",
     "wordlists": {
       "common_paths": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/common_paths.txt",
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/common_paths.txt",
         "/usr/share/wordlists/common/common.txt",
         "/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"
       ],
       "api_endpoints": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/api_endpoints.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/api_endpoints.txt"
       ],
       "parameter_names": [
-        "/home/kyyblin/fuzly/webhunter/knowledge/wordlists/parameter_names.txt"
+        "/home/kyyblin/fuzly/kirby/knowledge/wordlists/parameter_names.txt"
       ],
       "xss": [
         "/usr/share/wordlists/SecLists/Fuzzing/XSS/robot-friendly/XSS-Cheat-Sheet-PortSwigger.txt",
@@ -1395,7 +1395,7 @@ Prompt Context:
       "command": [
         "python3",
         "-m",
-        "webhunter.mcp.fuzzforge_server"
+        "kirby.mcp.fuzzforge_server"
       ],
       "cwd": "."
     }

@@ -1,6 +1,6 @@
-# WebHunter
+# Kirby
 
-WebHunter is a modular Python security-agent framework for scoped web reconnaissance, heuristic vulnerability triage, and markdown report generation.
+Kirby is a modular Python security-agent framework for scoped web reconnaissance, heuristic vulnerability triage, and markdown report generation.
 
 It is designed as an extensible coordinator + solver system with:
 - Discovery-driven attack surface mapping
@@ -23,7 +23,7 @@ Current implemented pipeline:
 ## Repository Layout
 
 ```text
-webhunter/
+kirby/
   coordinator/     # planning, dispatch, aggregation, orchestration
   solvers/         # recon + exploitation solver implementations
   perception/      # HTTP, browser, JS parsing, traffic capture, proxy
@@ -55,7 +55,7 @@ python -m pip install -e .
 
 ### 1. Target config
 
-Edit `webhunter/config/target.yml` (or copy/use `webhunter/config/juice_shop.yml`).
+Edit `kirby/config/target.yml` (or copy/use `kirby/config/juice_shop.yml`).
 
 Important fields:
 - `target.scope.domains`: in-scope domains (required)
@@ -67,20 +67,20 @@ Important fields:
 
 ### 2. Resource limits
 
-Adjust `webhunter/config/resource_limits.yml`:
+Adjust `kirby/config/resource_limits.yml`:
 - global: max LLM calls, HTTP requests, wall time, cost
 - per_solver: per-solver budgets and no-progress early stop
 - per_phase: phase-level knobs currently present in config for planner/runtime evolution
 
 ### 3. LLM (optional, for planning/guidance)
 
-Set environment variables (see `run_juice.sh` and `webhunter/llm/openai_compat.py`):
-- `WEBHUNTER_LLM_BASE_URL`
-- `WEBHUNTER_LLM_MODEL`
-- `WEBHUNTER_LLM_API_KEY` (optional if backend does not require auth)
-- `WEBHUNTER_LLM_TIMEOUT`
-- `WEBHUNTER_LLM_TEMPERATURE` (optional)
-- `WEBHUNTER_LLM_REASONING_EFFORT` (optional)
+Set environment variables (see `run_juice.sh` and `kirby/llm/openai_compat.py`):
+- `KIRBY_LLM_BASE_URL`
+- `KIRBY_LLM_MODEL`
+- `KIRBY_LLM_API_KEY` (optional if backend does not require auth)
+- `KIRBY_LLM_TIMEOUT`
+- `KIRBY_LLM_TEMPERATURE` (optional)
+- `KIRBY_LLM_REASONING_EFFORT` (optional)
 
 If LLM variables are not set, the system still runs with deterministic local behavior.
 
@@ -89,9 +89,9 @@ If LLM variables are not set, the system still runs with deterministic local beh
 ### Generic run
 
 ```bash
-python -m webhunter.coordinator.main \
-  --target webhunter/config/target.yml \
-  --limits webhunter/config/resource_limits.yml \
+python -m kirby.coordinator.main \
+  --target kirby/config/target.yml \
+  --limits kirby/config/resource_limits.yml \
   --output reports/latest.md \
   --log-level INFO
 ```
@@ -118,14 +118,14 @@ Report contents include:
 Run unit tests:
 
 ```bash
-pytest webhunter/tests/unit
+pytest kirby/tests/unit
 ```
 
 Benchmark/integration scaffolds exist under:
-- `webhunter/tests/benchmark`
-- `webhunter/tests/juice_shop_tests`
-- `webhunter/tests/dvwa_tests`
-- `webhunter/tests/ctf_challenges`
+- `kirby/tests/benchmark`
+- `kirby/tests/juice_shop_tests`
+- `kirby/tests/dvwa_tests`
+- `kirby/tests/ctf_challenges`
 
 ## Notes
 
