@@ -1,7 +1,7 @@
 import unittest
 
 from kirby.coordinator.aggregator import Aggregator
-from kirby.models import AttackSurfaceItem, SolverResult, SolverStatus
+from kirby.models import AttackSurfaceItem, DiscoveryResult, Finding, Severity, SolverResult, SolverStatus
 from kirby.perception.attack_surface_inference import infer_attack_surface_item
 from kirby.perception.js_analyzer import JSAnalyzer
 
@@ -56,3 +56,73 @@ class AttackSurfaceInferenceTest(unittest.TestCase):
 
         self.assertEqual(aggregated.attack_surface.endpoints[0].context["probe_location"], "json")
         self.assertEqual(aggregated.attack_surface.endpoints[0].method, "POST")
+
+    def test_aggregator_promotes_discovery_site_map_urls_to_attack_surface(self) -> None:
+        result = SolverResult(
+            solver_name="discovery",
+            status=SolverStatus.CONFIRMED,
+            metadata={
+                "context": {
+                    "discovery_result": DiscoveryResult(
+                        site_map=["http://example.test/products?id=1"],
+                    )
+                }
+            },
+        )
+
+        aggregated = Aggregator().merge_discovery([result])
+
+        endpoints = {item.endpoint for item in aggregated.attack_surface.endpoints}
+        self.assertIn("/products?id=1", endpoints)
+
+    def test_aggregator_normalizes_stringified_request_dict_endpoint(self) -> None:
+        result = SolverResult(
+            solver_name="js_analysis",
+            status=SolverStatus.CONFIRMED,
+            metadata={
+                "context": {
+                    "endpoints": [
+                        "{'method': 'POST', 'url': 'http://example.test/search.php?test=query', 'headers': {}, 'body': 'q=1'}"
+                    ]
+                }
+            },
+        )
+
+        aggregated = Aggregator().merge_recon([result])
+
+        self.assertEqual(aggregated.attack_surface.endpoints[0].endpoint, "/search.php?test=query")
+
+    def test_merge_findings_preserves_existing_findings(self) -> None:
+        state = Aggregator().merge_recon([])
+        state.findings = [
+            Finding(
+                id="existing-1",
+                title="Existing",
+                vuln_type="xss",
+                severity=Severity.MEDIUM,
+                endpoint="/a",
+                evidence=["e"],
+                reproduction_steps=["s"],
+            )
+        ]
+        new_results = [
+            SolverResult(
+                solver_name="xss",
+                status=SolverStatus.CONFIRMED,
+                findings=[
+                    Finding(
+                        id="new-1",
+                        title="New",
+                        vuln_type="xss",
+                        severity=Severity.MEDIUM,
+                        endpoint="/b",
+                        evidence=["e"],
+                        reproduction_steps=["s"],
+                    )
+                ],
+            )
+        ]
+
+        merged = Aggregator().merge_findings(new_results, state)
+
+        self.assertEqual({f.id for f in merged.findings}, {"existing-1", "new-1"})

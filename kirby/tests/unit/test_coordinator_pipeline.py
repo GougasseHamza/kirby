@@ -58,6 +58,7 @@ class PipelineTest(unittest.TestCase):
         self.assertTrue(plan.exploitation[1].hints["active_http_probing"])
         self.assertEqual(plan.exploitation[1].hints["tool_plan"], ["request_workbench", "browser_manager"])
         self.assertEqual(plan.exploitation[0].hints["mcp_modules"], ["http-client-mcp"])
+        self.assertIn("basic_web", [task.solver_name for task in plan.exploitation])
 
     def test_planner_handles_dict_follow_up_solver_entries(self) -> None:
         target = load_target_config("kirby/config/target.yml")
@@ -75,6 +76,28 @@ class PipelineTest(unittest.TestCase):
 
         self.assertEqual([task.solver_name for task in plan.passive_recon], ["js_analysis", "subdomain"])
         self.assertEqual([task.solver_name for task in plan.exploitation], ["xss", "ssrf"])
+
+    def test_planner_extracts_solver_names_from_follow_up_bullets(self) -> None:
+        target = load_target_config("kirby/config/target.yml")
+        limits = load_resource_limits("kirby/config/resource_limits.yml")
+        limiter = ResourceLimiter(limits.global_limit, limits.per_solver)
+        planner = Planner(limiter)
+
+        plan = planner.build_follow_up_plan(
+            target,
+            {
+                "follow_up_exploitation": [
+                    "SQLi (artists listing):",
+                    "- True test: GET /artists.php?artist=1 OR 1=1",
+                    "- False test: GET /artists.php?artist=1 AND 1=2",
+                    "Stored XSS (guestbook):",
+                    "- POST name=Kirby&text=<script>alert(1)</script>",
+                    "HPP (/hpp/params.php):",
+                ],
+            },
+        )
+
+        self.assertEqual([task.solver_name for task in plan.exploitation], ["sqli", "xss"])
 
 
 if __name__ == "__main__":

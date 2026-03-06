@@ -5,6 +5,7 @@ from typing import Callable
 from kirby.execution.resource_limiter import ResourceLimiter
 from kirby.models import SolverResult, SolverTask
 from kirby.solvers.exploitation.auth_bypass_solver import AuthBypassSolver
+from kirby.solvers.exploitation.basic_web_checks_solver import BasicWebChecksSolver
 from kirby.solvers.exploitation.idor_solver import IDORSolver
 from kirby.solvers.exploitation.path_traversal_solver import PathTraversalSolver
 from kirby.solvers.exploitation.secret_validation_solver import SecretValidationSolver
@@ -40,6 +41,7 @@ class Dispatcher:
             "upload": UploadSolver,
             "auth_bypass": AuthBypassSolver,
             "secret_validation": SecretValidationSolver,
+            "basic_web": BasicWebChecksSolver,
         }
 
     def run_tasks(self, tasks: list[SolverTask]) -> list[SolverResult]:

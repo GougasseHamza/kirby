@@ -1,0 +1,20 @@
+[baseline]
+GET http://testphp.vulnweb.com/artists.php?artist=wh-sqli-baseline
+status=200 elapsed_ms=602
+
+[candidate]
+GET http://testphp.vulnweb.com/artists.php?artist=1%27
+status=200 elapsed_ms=633
+
+[diff]
+status_changed=False
+body_changed=True
+body_length_delta=110
+elapsed_ms_delta=31
+similarity=0.9589
+added_headers=
+removed_headers=
+changed_headers=Date
+new_reflections=
+Body similarity dropped to 0.96
+Headers changed: Date

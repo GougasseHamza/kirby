@@ -18,6 +18,7 @@ class Planner:
     RECON_SOLVERS = ["discovery", "google_dork", "github", "shodan", "subdomain", "js_analysis"]
 
     VULN_TO_SOLVER = {
+        "basic_web": "basic_web",
         "xss": "xss",
         "sqli": "sqli",
         "idor": "idor",
@@ -89,6 +90,20 @@ class Planner:
                 )
             )
 
+        # Always run baseline hardening checks unless explicitly skipped.
+        if "basic_web" not in set(target.preferences.skip_vulns or []) and not any(
+            task.solver_name == "basic_web" for task in exploitation_tasks
+        ):
+            exploitation_tasks.append(
+                SolverTask(
+                    phase="exploitation",
+                    solver_name="basic_web",
+                    target_domain=root_domain,
+                    attack_surface=attack_surface,
+                    hints=self._task_hints(base_hints, coordinator_guidance, "basic_web"),
+                )
+            )
+
         return Plan(passive_recon=passive_tasks, exploitation=exploitation_tasks)
 
     def build_follow_up_tasks(
@@ -106,6 +121,8 @@ class Planner:
         tasks: list[SolverTask] = []
         for solver_name in solver_names:
             normalized = self._normalize_solver_name(solver_name)
+            if not normalized:
+                continue
             tasks.append(
                 SolverTask(
                     phase=self._phase_for_solver(normalized),
@@ -227,7 +244,31 @@ class Planner:
         normalized = solver_name.strip()
         if not normalized:
             return ""
-        return self.VULN_TO_SOLVER.get(normalized, normalized)
+        canonical = normalized.lower().replace("-", "_").replace(" ", "_")
+        direct = self.VULN_TO_SOLVER.get(canonical)
+        if direct:
+            return direct
+
+        known = set(self.RECON_SOLVERS) | set(self.VULN_TO_SOLVER.values())
+        if canonical in known:
+            return canonical
+
+        aliases = {
+            "sqli": "sqli",
+            "sql injection": "sqli",
+            "xss": "xss",
+            "cross site scripting": "xss",
+            "idor": "idor",
+            "insecure direct object reference": "idor",
+            "ssrf": "ssrf",
+            "server side request forgery": "ssrf",
+            "basic web": "basic_web",
+        }
+        lowered = normalized.lower()
+        for alias, mapped in aliases.items():
+            if alias in lowered:
+                return mapped
+        return ""
 
     def build_discovery_plan(self, target: TargetConfig) -> Plan:
         root_domain = self._primary_domain(target)

@@ -14,7 +14,16 @@ class ResponseSignals:
 
 
 class ResponseAnalyzer:
-    STACKTRACE_MARKERS = ["Traceback", "Exception", "stack trace", " at "]
+    STACKTRACE_MARKERS = [
+        "Traceback",
+        "Exception",
+        "stack trace",
+        "SQL syntax",
+        "warning:",
+        "fatal error",
+        "open_basedir restriction",
+        " at ",
+    ]
 
     def classify(self, response: ResponseTrace, markers: list[str] | None = None) -> ResponseSignals:
         body = response.body or ""

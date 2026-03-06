@@ -5,7 +5,7 @@ import logging
 from collections import Counter
 from pathlib import Path
 
-from kirby.config_loader import load_resource_limits, load_target_config
+from kirby.config_loader import load_env_exports, load_resource_limits, load_target_config
 from kirby.coordinator.aggregator import Aggregator
 from kirby.coordinator.dispatcher import Dispatcher
 from kirby.coordinator.planner import Planner
@@ -34,8 +34,21 @@ def _plan_guidance(plan) -> dict:
     return {}
 
 
+def _bootstrap_env() -> None:
+    repo_root = Path(__file__).resolve().parents[2]
+    candidates = [Path.cwd() / ".env.kirby", repo_root / ".env.kirby"]
+    seen: set[Path] = set()
+    for candidate in candidates:
+        resolved = candidate.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        load_env_exports(resolved)
+
+
 def main() -> int:
     args = parse_args()
+    _bootstrap_env()
     setup_logging(args.log_level)
     logger = logging.getLogger("kirby.coordinator")
 

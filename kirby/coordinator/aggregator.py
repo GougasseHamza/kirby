@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 from dataclasses import dataclass, field
 
 from urllib.parse import urlparse
@@ -13,6 +14,7 @@ from kirby.models import (
     IntelligenceReport,
     SolverResult,
 )
+from kirby.perception.attack_surface_inference import infer_attack_surface_item
 
 
 def _to_relative(url: str) -> str:
@@ -22,7 +24,38 @@ def _to_relative(url: str) -> str:
     if parsed.query:
         return f"{path}?{parsed.query}"
     return path
-from kirby.perception.attack_surface_inference import infer_attack_surface_item
+
+
+def _normalize_endpoint_candidate(candidate: object) -> str | None:
+    if isinstance(candidate, dict):
+        for key in ("endpoint", "url", "path"):
+            value = candidate.get(key)
+            if isinstance(value, str) and value.strip():
+                return _normalize_endpoint_candidate(value)
+        return None
+
+    if not isinstance(candidate, str):
+        return None
+
+    value = candidate.strip()
+    if not value:
+        return None
+
+    # Sometimes an LLM returns a stringified request dict. Attempt to recover the URL.
+    if value.startswith("{") and "url" in value:
+        try:
+            parsed = ast.literal_eval(value)
+        except (ValueError, SyntaxError):
+            parsed = None
+        if isinstance(parsed, dict):
+            return _normalize_endpoint_candidate(parsed)
+        return None
+
+    if value.startswith(("http://", "https://")):
+        return _to_relative(value)
+    if value.startswith("/"):
+        return value
+    return None
 
 
 @dataclass(slots=True)
@@ -72,11 +105,13 @@ class Aggregator:
             for profile in endpoint_profiles:
                 if not isinstance(profile, dict):
                     continue
-                raw_endpoint = str(profile.get("endpoint") or "/")
+                raw_endpoint = _normalize_endpoint_candidate(profile.get("endpoint") or "/")
+                if not raw_endpoint:
+                    continue
                 state.attack_surface.endpoints.append(
                     infer_attack_surface_item(
                         AttackSurfaceItem(
-                            endpoint=_to_relative(raw_endpoint) if raw_endpoint.startswith("http") else raw_endpoint,
+                            endpoint=raw_endpoint,
                             method=str(profile.get("method") or "GET"),
                             params=[str(p) for p in (profile.get("params") or [])],
                             context={"source": "discovery_js", **dict(profile.get("context") or {})},
@@ -88,6 +123,16 @@ class Aggregator:
             for url in discovery.site_map:
                 if url not in state.intelligence.assets:
                     state.intelligence.assets.append(url)
+                state.attack_surface.endpoints.append(
+                    infer_attack_surface_item(
+                        AttackSurfaceItem(
+                            endpoint=_to_relative(url),
+                            method="GET",
+                            params=[],
+                            context={"source": "discovery_site_map"},
+                        )
+                    )
+                )
 
         # Deduplicate endpoints
         deduped: dict[tuple[str, str, tuple[str, ...]], AttackSurfaceItem] = {}
@@ -115,10 +160,13 @@ class Aggregator:
                     for profile in endpoint_profiles:
                         if not isinstance(profile, dict):
                             continue
+                        normalized_endpoint = _normalize_endpoint_candidate(profile.get("endpoint") or "/")
+                        if not normalized_endpoint:
+                            continue
                         state.attack_surface.endpoints.append(
                             infer_attack_surface_item(
                                 AttackSurfaceItem(
-                                    endpoint=str(profile.get("endpoint") or "/"),
+                                    endpoint=normalized_endpoint,
                                     method=str(profile.get("method") or "GET"),
                                     params=[str(param) for param in (profile.get("params") or [])],
                                     context=dict(profile.get("context") or {}),
@@ -128,9 +176,12 @@ class Aggregator:
                 else:
                     endpoints = context.get("endpoints") or []
                     for endpoint in endpoints:
+                        normalized_endpoint = _normalize_endpoint_candidate(endpoint)
+                        if not normalized_endpoint:
+                            continue
                         state.attack_surface.endpoints.append(
                             infer_attack_surface_item(
-                                AttackSurfaceItem(endpoint=endpoint, method="GET", params=[])
+                                AttackSurfaceItem(endpoint=normalized_endpoint, method="GET", params=[])
                             )
                         )
 
@@ -170,7 +221,7 @@ class Aggregator:
         return state
 
     def merge_findings(self, results: list[SolverResult], state: AggregatedState) -> AggregatedState:
-        findings: list[Finding] = []
+        findings: list[Finding] = list(state.findings)
         for result in results:
             findings.extend(result.findings)
 

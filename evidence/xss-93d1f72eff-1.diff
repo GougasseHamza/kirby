@@ -1,0 +1,18 @@
+[baseline]
+GET http://testphp.vulnweb.com/search.php?q=wh-xss-baseline
+status=200 elapsed_ms=593
+
+[candidate]
+GET http://testphp.vulnweb.com/search.php?q=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E
+status=200 elapsed_ms=600
+
+[diff]
+status_changed=False
+body_changed=False
+body_length_delta=0
+elapsed_ms_delta=7
+similarity=1.0000
+added_headers=
+removed_headers=
+changed_headers=
+new_reflections=

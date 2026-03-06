@@ -16,7 +16,7 @@ Current implemented pipeline:
 2. Run discovery (`discovery` solver)
 3. Build recon/exploitation plans (optionally LLM-guided)
 4. Execute recon solvers (`google_dork`, `github`, `shodan`, `subdomain`, `js_analysis`)
-5. Execute exploitation solvers (`xss`, `sqli`, `idor`, `ssti`, `ssrf`, `path_traversal`, `upload`, `auth_bypass`, `secret_validation`)
+5. Execute exploitation solvers (`basic_web`, `xss`, `sqli`, `idor`, `ssti`, `ssrf`, `path_traversal`, `upload`, `auth_bypass`, `secret_validation`)
 6. Verify + deduplicate findings
 7. Generate a markdown report with resource usage and coordination log
 

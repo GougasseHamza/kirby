@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,37 @@ from kirby.models import (
 
 class ConfigError(ValueError):
     pass
+
+
+def load_env_exports(path: str | Path, *, override: bool = False) -> int:
+    """Load KEY=VALUE or export KEY=VALUE lines into os.environ."""
+    file_path = Path(path)
+    if not file_path.exists():
+        return 0
+
+    loaded = 0
+    for raw_line in file_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].strip()
+        if "=" not in line:
+            continue
+
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if not key:
+            continue
+        if value[:1] in {'"', "'"} and value[-1:] == value[:1]:
+            value = value[1:-1]
+
+        if override or key not in os.environ:
+            os.environ[key] = value
+            loaded += 1
+
+    return loaded
 
 
 def _read_yaml(path: str | Path) -> dict[str, Any]:

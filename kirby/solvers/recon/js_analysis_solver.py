@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import ast
+from urllib.parse import urlsplit
+
 from kirby.models import ActionResult, SolverTask
 from kirby.perception.js_analyzer import JSAnalyzer
 from kirby.solvers.base_solver import BaseSolver, SolverState
@@ -30,7 +33,8 @@ class JSAnalysisSolver(BaseSolver):
             endpoints.update(self.analyzer.extract_endpoints(str(source)))
             profiles.extend(self.analyzer.extract_endpoint_profiles(str(source)))
         for item in guidance.get("queries") or []:
-            endpoints.add(str(item))
+            if candidate := self._guided_endpoint(item):
+                endpoints.add(candidate)
         state.context["endpoints"] = sorted(endpoints)
         state.context["endpoint_profiles"] = [
             {
@@ -60,3 +64,35 @@ class JSAnalysisSolver(BaseSolver):
 
     def collect_findings(self, state: SolverState) -> list:
         return []
+
+    def _guided_endpoint(self, item: object) -> str | None:
+        if isinstance(item, dict):
+            for key in ("endpoint", "url", "path"):
+                value = item.get(key)
+                if isinstance(value, str) and value.strip():
+                    return self._guided_endpoint(value)
+            return None
+
+        if not isinstance(item, str):
+            return None
+
+        value = item.strip()
+        if not value:
+            return None
+        if value.startswith("{") and "url" in value:
+            try:
+                parsed = ast.literal_eval(value)
+            except (ValueError, SyntaxError):
+                parsed = None
+            if isinstance(parsed, dict):
+                return self._guided_endpoint(parsed)
+            return None
+        if value.startswith(("http://", "https://")):
+            split = urlsplit(value)
+            path = split.path or "/"
+            if split.query:
+                return f"{path}?{split.query}"
+            return path
+        if value.startswith("/"):
+            return value
+        return None

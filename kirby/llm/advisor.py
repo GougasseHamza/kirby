@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import json
+import logging
 from typing import Any
 
-from kirby.execution.resource_limiter import ResourceLimiter
+from kirby.execution.resource_limiter import ResourceLimiter, ResourceLimitExceeded
 from kirby.llm.context_builder import PromptContextBuilder
 from kirby.llm.openai_compat import OpenAICompatLLM
 from kirby.llm.prompt_loader import PromptLoader
@@ -17,6 +18,7 @@ class PromptAdvisor:
         context_builder: PromptContextBuilder | None = None,
         client: OpenAICompatLLM | None = None,
     ) -> None:
+        self.logger = logging.getLogger("kirby.llm.advisor")
         self.loader = loader or PromptLoader()
         self.context_builder = context_builder or PromptContextBuilder()
         self.client = client or OpenAICompatLLM()
@@ -74,12 +76,16 @@ class PromptAdvisor:
             "When a mediated or isolated action is appropriate, prefer concrete `mcp_modules` over native `tool_plan` entries.\n\n"
             f"{json.dumps(bundle, indent=2)}"
         )
-        return self.client.chat_json(
-            system_prompt=bundle["system_prompt"],
-            user_prompt=user_prompt,
-            actor_name="coordinator",
-            limiter=limiter,
-        )
+        try:
+            return self.client.chat_json(
+                system_prompt=bundle["system_prompt"],
+                user_prompt=user_prompt,
+                actor_name="coordinator",
+                limiter=limiter,
+            )
+        except ResourceLimitExceeded as exc:
+            self.logger.warning("coordinator advice skipped: %s", exc)
+            return None
 
     def solver_bundle(
         self,
@@ -131,9 +137,13 @@ class PromptAdvisor:
             "Prefer MCP-backed actions when the context shows a matching module for the action you want.\n\n"
             f"{json.dumps(bundle, indent=2)}"
         )
-        return self.client.chat_json(
-            system_prompt=bundle["system_prompt"],
-            user_prompt=user_prompt,
-            actor_name=solver_name,
-            limiter=limiter,
-        )
+        try:
+            return self.client.chat_json(
+                system_prompt=bundle["system_prompt"],
+                user_prompt=user_prompt,
+                actor_name=solver_name,
+                limiter=limiter,
+            )
+        except ResourceLimitExceeded as exc:
+            self.logger.warning("solver guidance skipped solver=%s reason=%s", solver_name, exc)
+            return None

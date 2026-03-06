@@ -1,6 +1,9 @@
 import unittest
+import os
+import tempfile
+from pathlib import Path
 
-from kirby.config_loader import load_resource_limits, load_target_config
+from kirby.config_loader import load_env_exports, load_resource_limits, load_target_config
 
 
 class ConfigLoaderTest(unittest.TestCase):
@@ -30,6 +33,24 @@ class ConfigLoaderTest(unittest.TestCase):
         limits = load_resource_limits("kirby/config/resource_limits.yml")
         self.assertEqual(limits.global_limit.max_llm_calls, 500)
         self.assertEqual(limits.per_solver.max_http_requests, 500)
+
+    def test_load_env_exports_parses_export_lines(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env_path = Path(tmp) / ".env.kirby"
+            env_path.write_text(
+                'export KIRBY_LLM_MODEL="gpt-5"\n'
+                "KIRBY_LLM_TIMEOUT=120\n"
+                "# comment\n",
+                encoding="utf-8",
+            )
+            for key in ("KIRBY_LLM_MODEL", "KIRBY_LLM_TIMEOUT"):
+                os.environ.pop(key, None)
+
+            loaded = load_env_exports(env_path)
+
+            self.assertEqual(loaded, 2)
+            self.assertEqual(os.environ.get("KIRBY_LLM_MODEL"), "gpt-5")
+            self.assertEqual(os.environ.get("KIRBY_LLM_TIMEOUT"), "120")
 
 
 if __name__ == "__main__":

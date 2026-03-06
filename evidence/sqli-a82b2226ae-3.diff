@@ -1,0 +1,19 @@
+[baseline]
+POST http://testphp.vulnweb.com/search.php?test=query
+status=200 elapsed_ms=620
+
+[candidate]
+POST http://testphp.vulnweb.com/search.php?test=query
+status=200 elapsed_ms=604
+
+[diff]
+status_changed=False
+body_changed=False
+body_length_delta=0
+elapsed_ms_delta=-16
+similarity=1.0000
+added_headers=
+removed_headers=
+changed_headers=Date
+new_reflections=
+Headers changed: Date

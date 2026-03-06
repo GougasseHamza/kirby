@@ -1,7 +1,8 @@
 import unittest
 import os
-from unittest.mock import patch
+from unittest.mock import PropertyMock, patch
 
+from kirby.execution.resource_limiter import ResourceLimitExceeded
 from kirby.execution.resource_limiter import ResourceLimiter
 from kirby.execution.tool_executor import ToolExecutor
 from kirby.mcp.fuzzforge_server import FuzzForgeMCPServer
@@ -73,6 +74,24 @@ class PromptRuntimeTest(unittest.TestCase):
 
         self.assertIn("tools", bundle)
         self.assertIn("native_tools", bundle["tools"])
+
+    def test_prompt_advisor_degrades_gracefully_when_llm_budget_is_exhausted(self) -> None:
+        advisor = PromptAdvisor()
+        target = load_target_config("kirby/config/target.yml")
+        task = SolverTask(
+            phase="exploitation",
+            solver_name="xss",
+            target_domain="example.test",
+            attack_surface=AttackSurfaceMap(endpoints=[AttackSurfaceItem(endpoint="/search", method="GET", params=["q"])]),
+            hints={},
+        )
+
+        with (
+            patch.object(type(advisor.client), "configured", new_callable=PropertyMock, return_value=True),
+            patch.object(advisor.client, "chat_json", side_effect=ResourceLimitExceeded("Solver coordinator wall-time budget exceeded")),
+        ):
+            self.assertIsNone(advisor.coordinator_advice(target, None))
+            self.assertIsNone(advisor.solver_guidance("xss", task))
 
     def test_tool_plan_execution_returns_native_results(self) -> None:
         solver = GoogleDorkSolver(ResourceLimiter(GlobalLimit(), SolverLimit()))

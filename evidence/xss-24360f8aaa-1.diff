@@ -1,0 +1,19 @@
+[baseline]
+POST http://testphp.vulnweb.com/guestbook.php
+status=200 elapsed_ms=600
+
+[candidate]
+POST http://testphp.vulnweb.com/guestbook.php
+status=200 elapsed_ms=612
+
+[diff]
+status_changed=False
+body_changed=True
+body_length_delta=-4
+elapsed_ms_delta=12
+similarity=0.9976
+added_headers=
+removed_headers=
+changed_headers=
+new_reflections=kirbyXSS123
+New reflections observed: kirbyXSS123
